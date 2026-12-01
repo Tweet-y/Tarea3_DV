@@ -9,6 +9,7 @@ public sealed class AnimacionCuraoPrincipal : MonoBehaviour
     private CharacterController capsula;
     private AudioSource sonido;
     private float distanciaPaso, ultimoPaso = -10f, ultimoAterrizaje = -10f;
+    private int pistaPaso = -1;
     private bool estabaEnSuelo;
 
     private void Awake()
@@ -58,9 +59,7 @@ public sealed class AnimacionCuraoPrincipal : MonoBehaviour
     private void ReproducirPaso()
     {
         if (movimiento == null || !movimiento.Grounded || Time.time - ultimoPaso < .15f) return;
-        var clips = movimiento.FootstepAudioClips;
-        if (clips == null || clips.Length == 0) return;
-        var clip = clips[Random.Range(0, clips.Length)];
+        var clip = SintesisAudio.Elegir(movimiento.FootstepAudioClips, ref pistaPaso);
         if (clip != null) sonido.PlayOneShot(clip, movimiento.FootstepAudioVolume);
         ultimoPaso = Time.time;
     }

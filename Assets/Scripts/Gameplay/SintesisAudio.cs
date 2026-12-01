@@ -76,6 +76,20 @@ public static class SintesisAudio
         }
     }
 
+    /// <summary>
+    /// Como OnFootstep del ThirdPersonController del curso: una pista al azar.
+    /// No repite la anterior, para que dos pasos seguidos no suenen igual.
+    /// </summary>
+    public static AudioClip Elegir(AudioClip[] clips, ref int anterior)
+    {
+        if (clips == null || clips.Length == 0) return null;
+        if (clips.Length == 1) return clips[0];
+        int indice = Random.Range(0, clips.Length - 1);
+        if (anterior >= 0 && indice >= anterior) indice++;
+        anterior = indice;
+        return clips[indice];
+    }
+
     /// <summary>Motor fuera de borda en bucle. Reemplazable con Resources/Sonido/Lancha/Motor.</summary>
     public static AudioClip Motor
     {

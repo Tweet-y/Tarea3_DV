@@ -21,6 +21,7 @@ public sealed class SonidoZombie : MonoBehaviour
     AudioSource voz, pies;
     Vector3 posicionPrevia;
     float recorrido, proximaVoz, zancada, tono;
+    int pistaPaso = -1;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void Reiniciar() => activos.Clear();
@@ -103,11 +104,11 @@ public sealed class SonidoZombie : MonoBehaviour
         if (recorrido < zancada) return;
         recorrido = 0f;
         if (!Cerca(18f)) return;
-        var clips = SintesisAudio.Pasos;
-        if (clips.Length == 0) return;
+        var clip = SintesisAudio.Elegir(SintesisAudio.Pasos, ref pistaPaso);
+        if (clip == null) return;
         float velocidad = paso.magnitude / Time.deltaTime;
         pies.pitch = Random.Range(.72f, .88f);
-        pies.PlayOneShot(clips[Random.Range(0, clips.Length)], Mathf.Lerp(.25f, .5f, velocidad / 5f));
+        pies.PlayOneShot(clip, Mathf.Lerp(.25f, .5f, velocidad / 5f));
     }
 
     /// <summary>Lo llama EnemigoAcechador al lanzar un golpe.</summary>

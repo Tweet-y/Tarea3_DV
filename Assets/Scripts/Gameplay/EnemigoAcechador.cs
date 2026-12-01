@@ -23,6 +23,8 @@ public class EnemigoAcechador : MonoBehaviour
     public float umbralCorrer = 8f;
     public float retrasoAparicion = 5f;
     public AudioClip pisadaPesada;
+    public AudioClip[] pisadas;
+    int pistaPaso = -1;
     [Range(0f, 1f)] public float volumenPisada = 1f;
     public float radioDeteccion;
     public float rangoAtaque;
@@ -560,8 +562,12 @@ public class EnemigoAcechador : MonoBehaviour
 
     public void OnFootstep(AnimationEvent animationEvent)
     {
-        if (pisadaPesada == null || animationEvent.animatorClipInfo.weight <= 0.5f) return;
-        Sonido.Reproducir(pisadaPesada, transform.position, volumenPisada, "Efectos");
+        if (animationEvent.animatorClipInfo.weight <= 0.5f) return;
+        var lista = pisadas != null && pisadas.Length > 0 ? pisadas : SintesisAudio.Pasos;
+        var clip = SintesisAudio.Elegir(lista, ref pistaPaso);
+        if (clip == null) clip = pisadaPesada;
+        if (clip == null) return;
+        Sonido.Reproducir(clip, transform.position, volumenPisada, "Efectos");
     }
 
     public void OnLand(AnimationEvent animationEvent) { }
