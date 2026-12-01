@@ -95,7 +95,7 @@ public sealed class ControladorPartidaBotellas : MonoBehaviour
 
     private static void AlCargarEscena(Scene scene, LoadSceneMode mode)
     {
-        if ((scene.name != ControladorMenus.EscenaJuego && scene.name != "MapaV1") || Instancia != null) return;
+        if (scene.name != ControladorMenus.EscenaJuego || Instancia != null) return;
         new GameObject("PartidaBotellas").AddComponent<ControladorPartidaBotellas>();
     }
 

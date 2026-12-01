@@ -75,7 +75,7 @@ Del repo del profesor (`ClaseUCSC2026`), adaptado a nombres y necesidades del pr
 | `ControladorBarraSalud` | Barras de vida por parámetro de Animator |
 | `Ataque01` y sus eventos | Eventos `ActivaArma` / `DesactivaArma` en los clips de ataque |
 | `DemoControlInteraccion` | `ControladorInteraccion`: zona de interacción para romper cajas con **E** |
-| Demo del jefe grande | Tipo de agente de NavMesh propio para el titán de `MapaV1` |
+| Demo del jefe grande | Referencia del agente de NavMesh grande; en la isla el jefe usa el agente humanoid |
 | Material del curso | Starter Assets, personajes Synty, Polygon Particle FX y Ultimate Sound FX Bundle |
 
 También se siguieron sus convenciones: nombres en español (`Controlador*`), campos públicos o `[SerializeField]` cableados en el Inspector, `UnityEvent` para desacoplar y `GetComponent` de respaldo en `Start` / `Reset`.
@@ -111,8 +111,9 @@ También se siguieron sus convenciones: nombres en español (`Controlador*`), ca
 - **Clic izquierdo / RT:** golpear o disparar según el arma activa. **Clic derecho / LB:** apuntar. **R / Y:** recargar.
 - **E / X:** recoger arma o munición, y romper cajas por interacción. **G:** soltar el arma.
 - **Q:** botiquín. **F:** bebida energética.
+- **H:** ocultar o mostrar las indicaciones. También en **Esc**. La vida, las botellas, el mapa y la munición siguen visibles.
 - **WASD:** mover. **Ratón:** cámara. **Espacio:** saltar. **Shift:** correr.
-- **Esc:** pausar. **M:** ampliar o reducir el mapa sin pausar. **H:** ocultar o mostrar las indicaciones.
+- **Esc:** pausar y continuar. **M:** ampliar o reducir el mapa sin pausar.
 - **Gamepad:** sticks para movimiento y cámara, botón sur para saltar, gatillo izquierdo para correr.
 - **Objetivo:** juntar las 20 botellas y volver a la lancha de CJ.
 
@@ -121,7 +122,6 @@ También se siguieron sus convenciones: nombres en español (`Controlador*`), ca
 ## Herramientas del proyecto
 
 - `Tools > Isla > Configurar` regenera la isla completa. `Tools > Isla > Verificar` corre la validación en Play y escribe `Logs/isla-validada.txt`.
-- `Tools > Enemigos > Configurar` / `Verificar` mantienen los enemigos de `MapaV1`.
 - Con el editor cerrado: `Unity -batchmode -projectPath . -executeMethod ConfigurarIsla.Ejecutar -quit`.
 - Los assets generados (prefabs, animators, NavMesh, escena) **se cambian editando el generador y regenerando**, nunca a mano.
 
@@ -134,15 +134,13 @@ Assets/
 ├── Inputs/                # Acciones de Input System
 ├── Prefabs/               # Jugador, enemigos, coleccionables y props
 ├── Resources/             # Armas, catálogo de objetos, mixer y fuentes
-├── Scenes/                # MenuInicio, MapaV2 (isla) y MapaV1 (ciudad, etapa anterior)
+├── Scenes/                # MenuInicio y MapaV2 (isla)
 ├── Scripts/
 │   ├── Gameplay/          # Partida, combate, inventario, enemigos, audio y cinemáticas
 │   └── UI/                # Menús, HUD, mapa y diálogos
 ├── Starter Assets/        # ThirdPersonController e input base
 └── Synty/                 # Modelos y animaciones de apoyo
 ```
-
-`MapaV1` (la ciudad de la evaluación anterior, con Nemesis y el titán) sigue en el repositorio como referencia, pero no se alcanza desde el menú.
 
 ---
 
