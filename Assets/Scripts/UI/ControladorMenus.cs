@@ -14,7 +14,8 @@ public sealed class ControladorMenus : MonoBehaviour
     private static readonly Color Tinta = EstiloUI.Noche;
     private static readonly string[] Consejos =
     {
-        "Las botellas azules devuelven vida. Guárdalas para cuando la cosa se ponga fea.",
+        "Q usa un botiquín y te devuelve harta vida. Guárdalos para cuando la cosa se ponga fea.",
+        "F te toma una bebida: cura poco, pero quedas prendido. Corres más y pegas más fuerte.",
         "El radar solo muestra lo que ya exploraste. Camina la isla completa.",
         "Con el rifle en la mano, apunta antes de disparar: la mira se cierra.",
         "Una caída de más de cuatro metros duele. Mira antes de saltar.",
@@ -83,9 +84,14 @@ public sealed class ControladorMenus : MonoBehaviour
         Fondo(transform, "Fondo", Tinta);
         FondoPixel();
         PanelLateral(.94f);
-        var titulo = Titulo("TituloPixel", $"SUPER CURAO\n<size=125%><color={EstiloUI.HexRosa}>MAN</color></size>",
-            new Vector2(.06f, .56f), new Vector2(.62f, .95f), 118);
+        var titulo = Titulo("TituloPixel", $"SUPER CURAO\n<size=125%><color={EstiloUI.HexRosa}>MAN 2</color></size>",
+            new Vector2(.06f, .61f), new Vector2(.62f, .95f), 118);
         titulo.lineSpacing = -28;
+        var subtitulo = TextoAnclado(transform, "Subtitulo", "AHORA ES PERSONAL",
+            new Vector2(.075f, .575f), new Vector2(620, 48), 38, EstiloUI.Crema);
+        EstiloUI.Aplicar(subtitulo, EstiloUI.Fuente.Titulo, .3f);
+        subtitulo.rectTransform.localRotation = Quaternion.Euler(0, 0, 3f);
+        subtitulo.characterSpacing = 8;
         var lema = TextoAnclado(transform, "Lema", $"LA ISLA TIENE {ControladorPartidaBotellas.BotellasIsla} BOTELLAS. TÚ TIENES SED.",
             new Vector2(.07f, .50f), new Vector2(560, 28), 20, EstiloUI.Rosa);
         lema.characterSpacing = 6;
@@ -456,11 +462,11 @@ public sealed class ControladorMenus : MonoBehaviour
         var marca = Rect(rect, "Marca", new Vector2(0, 1), new Vector2(0, 1));
         marca.pivot = new Vector2(0, 1);
         marca.anchoredPosition = new Vector2(56, -36);
-        marca.sizeDelta = new Vector2(700, 70);
+        marca.sizeDelta = new Vector2(1100, 70);
         marca.localRotation = Quaternion.Euler(0, 0, 2f);
         var textoMarca = marca.gameObject.AddComponent<TextMeshProUGUI>();
         EstiloUI.Aplicar(textoMarca, EstiloUI.Fuente.Titulo, .3f);
-        textoMarca.text = $"SUPER CURAO <color={EstiloUI.HexRosa}>MAN</color>";
+        textoMarca.text = $"SUPER CURAO <color={EstiloUI.HexRosa}>MAN 2</color>  <size=55%><color={EstiloUI.HexOro}>AHORA ES PERSONAL</color></size>";
         textoMarca.fontSize = 54;
         textoMarca.color = EstiloUI.Oro;
         textoMarca.alignment = TextAlignmentOptions.Left;

@@ -77,7 +77,7 @@ Al cerrar el resumen, el juego vuelve al menú con carga asíncrona. El nivel in
 
 ### Isla (evaluación 3)
 
-El nivel que se juega desde el menú es **MapaV2**. Hay **30 botellas**: 29 en la isla y la última la lleva Nemesis. El medidor de ebriedad pasa a ser el conteo **n/30**; la vida baja solo con el daño. Al juntar las 30 aparecen fuegos artificiales y la lancha de CJ en el extremo opuesto. Subir a la lancha cierra con diálogo y victoria.
+El nivel que se juega desde el menú es **MapaV2**. Hay **20 botellas**: 19 en la isla y la última la lleva Nemesis. El medidor de ebriedad pasa a ser el conteo **n/20**; la vida baja solo con el daño. Al juntar las 20 aparecen fuegos artificiales y la lancha de CJ en el extremo opuesto. Subir a la lancha cierra con diálogo y victoria.
 
 - **Bate** en la mano (tecla **1**). **2** cambia al rifle si ya se recogió. Clic izquierdo o RT golpea o dispara según el arma activa.
 - **Q** usa un botiquín (+30 % de vida). **F** toma la bebida energética (+50 % de daño y de velocidad durante 15 s). La munición sigue en el rifle.
@@ -101,7 +101,7 @@ El nivel que se juega desde el menú es **MapaV2**. Hay **30 botellas**: 29 en l
 - **WASD:** mover; **ratón:** cámara; **Espacio:** saltar; **Shift:** correr.
 - **Esc:** pausar y continuar; **M:** ampliar o reducir mapa sin pausar.
 - **Gamepad:** sticks para movimiento/cámara, botón sur para saltar y gatillo izquierdo para correr.
-- Objetivo en la isla: juntar las 30 botellas y volver a la lancha de CJ.
+- Objetivo en la isla: juntar las 20 botellas y volver a la lancha de CJ.
 
 ---
 
