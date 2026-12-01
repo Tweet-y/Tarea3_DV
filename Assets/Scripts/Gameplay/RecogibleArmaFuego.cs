@@ -36,10 +36,10 @@ public sealed class RecogibleArmaFuego : MonoBehaviour
         pickup.visual = pivot;
         if (soloMunicion && datos.modeloMunicion != null)
         {
-            // Caja de cartuchos real, un poco más grande para que se vea en el suelo.
+            // Pila de cartuchos. El cargador suelto del rifle, a 0.6, se leía como una bala.
             var caja = Instantiate(datos.modeloMunicion, pivot);
             PrepararModelo(caja);
-            caja.transform.localScale *= 1.6f;
+            caja.transform.localScale *= 2.4f;
             return pickup;
         }
         var modelo = Instantiate(datos.modelo, pivot);

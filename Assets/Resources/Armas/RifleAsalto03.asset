@@ -33,3 +33,4 @@ MonoBehaviour:
   bocaCanon: {x: 0, y: 0.072, z: 0.7}
   agarreDerecho: {x: 0.015, y: -0.035, z: 0.055}
   agarreIzquierdo: {x: -0.015, y: -0.025, z: 0.23}
+  modeloMunicion: {fileID: 1583080721469664, guid: 115ce5ae47080404fa1d5d8549a2a2a5, type: 3}

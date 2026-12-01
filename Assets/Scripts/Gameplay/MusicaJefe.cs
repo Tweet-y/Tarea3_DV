@@ -17,6 +17,7 @@ public sealed class MusicaJefe : MonoBehaviour
     Behaviour ambiente;
     AudioSource fuenteAmbiente;
     float volumenAmbiente = 1f;
+    bool ambienteSonaba;
     bool ambienteDevuelto = true;
     Coroutine fundido;
 
@@ -66,6 +67,7 @@ public sealed class MusicaJefe : MonoBehaviour
         if (fuenteAmbiente != null)
         {
             volumenAmbiente = fuenteAmbiente.volume;
+            ambienteSonaba = fuenteAmbiente.isPlaying;
             // Apagado, MusicManager deja de poner otra cumbia cuando la actual se pausa.
             ambiente.enabled = false;
             ambienteDevuelto = false;
@@ -88,6 +90,12 @@ public sealed class MusicaJefe : MonoBehaviour
         float inicioAmbiente = fuenteAmbiente != null ? fuenteAmbiente.volume : 0f;
         if (!entrar && fuenteAmbiente != null && !ambienteDevuelto)
         {
+            // El atajo del menú entra a la pelea antes de que El Tatuado arranque: al ganar tiene que sonar igual.
+            if (!ambienteSonaba && ambiente is MusicaIsla isla)
+            {
+                isla.EmpezarAhora();
+                volumenAmbiente = MusicaIsla.Volumen;
+            }
             fuenteAmbiente.volume = 0f;
             inicioAmbiente = 0f;
             fuenteAmbiente.UnPause();

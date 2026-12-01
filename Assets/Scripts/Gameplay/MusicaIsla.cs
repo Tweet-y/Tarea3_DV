@@ -53,6 +53,18 @@ public sealed class MusicaIsla : MonoBehaviour
         // No suena todavía: arranca cuando el jugador toma el rifle, ya terminada la intro con CJ.
     }
 
+    /// <summary>
+    /// La pelea del jefe terminó sin que esta pista hubiera sonado (el atajo del menú no pasa por el rifle).
+    /// Queda sonando desde el principio para que el fundido de MusicaJefe la suba.
+    /// </summary>
+    public void EmpezarAhora()
+    {
+        empezo = true;
+        if (Fuente == null || Fuente.isPlaying) return;
+        Fuente.volume = 0f;
+        Fuente.Play();
+    }
+
     void Update()
     {
         // MusicaJefe desactiva este componente durante la pelea, así que ahí no arranca ni sube.
